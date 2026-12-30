@@ -35,6 +35,10 @@ report the detected Open3D version in their panel.
   (SVD, centroid based).
 - **ICP** - Open3D point-to-plane ICP, globally or restricted to the painted
   region, with optional downsampling.
+- **Use Vertex Selections** (off by default) - off: Basic ICP uses all vertices
+  of both meshes; on: only the selected or painted ones. Open3D ICP does not
+  read this option: it uses the selected vertices when at least 4 are selected
+  on a mesh, otherwise all of them, and reports which.
 
 ## Mesh Distance Analysis
 

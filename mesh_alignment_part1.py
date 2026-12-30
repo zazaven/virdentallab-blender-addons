@@ -8,7 +8,7 @@
 bl_info = {
     "name": "Mesh Alignment Pro",
     "author": "virdentallab",
-    "version": (1, 0, 1),
+    "version": (1, 0, 2),
     "blender": (4, 5, 0),
     "location": "View3D > Sidebar > Mesh Align",
     "description": "Mesh alignment with paint selection, landmarks, and Open3D ICP",
@@ -182,9 +182,9 @@ class MeshAlignmentSettings(PropertyGroup):
     
     # Alignment Method Selection
     use_vertex_selection: BoolProperty(
-        name="Use Vertex Paint Selection",
-        description="Paint regions on meshes to select alignment areas",
-        default=True
+        name="Use Vertex Selections",
+        description="Restrict Basic ICP (and the initial alignment without landmarks) to the selected or painted vertices. Off: Basic ICP uses all vertices",
+        default=False
     )
     
     # Downsampling properties
@@ -1981,6 +1981,9 @@ class VIEW3D_PT_basic_alignment(Panel):
                 row.label(text="Installing...", icon='SORTTIME')
         
         layout.separator()
+        
+        # Off: Basic ICP runs on all vertices of both meshes
+        layout.prop(settings, "use_vertex_selection")
         
         # ==================== AUTO PRE-ALIGN (PCA) ====================
         box = layout.box()
